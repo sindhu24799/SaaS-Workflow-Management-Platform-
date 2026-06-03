@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import db from "@/lib/db";
+import { Task } from "@prisma/client";
 
 export async function GET() {
   try {
@@ -9,7 +10,7 @@ export async function GET() {
       },
     });
 
-    const tasks = dbTasks.map((t) => ({
+    const tasks = dbTasks.map((t: Task) => ({
       id: t.id,
       title: t.title,
       description: t.description,
