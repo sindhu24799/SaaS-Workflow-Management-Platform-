@@ -1,0 +1,21 @@
+datasource db {
+  provider = "sqlite"
+
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Task {
+  id            String   @id @default(uuid())
+  title         String
+  description   String
+  status        String   // todo | in_progress | review | completed
+  priority      String   // low | medium | high
+  tag           String
+  dueDate       String
+  assignees     Json     // [{ name: string, avatarUrl: string }]
+  ownerId       String?  // FK to User (if you add a User model)
+  createdAt     DateTime @default(now())
+}
